@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLP Ethics Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+    .quiz-container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #333; }
+    .question { margin: 20px 0; }
+    .options button { display: block; width: 100%; margin: 5px 0; padding: 10px; border: none; border-radius: 5px; cursor: pointer; background: #eee; }
+    .options button:hover { background: #ddd; }
+    .correct { background: #c8e6c9 !important; }
+    .wrong { background: #ffcdd2 !important; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>NLP Ethics Quiz</h1>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "In a speech recognition project, what is the most important ethical consideration when recording voices?",
+        options: ["Collecting data without consent", "Ensuring informed consent and privacy", "Only using male voices", "Ignoring data storage laws"],
+        answer: 1
+      },
+      {
+        question: "A computational linguistics study uses text from online forums. Which ethical principle is most relevant?",
+        options: ["Confidentiality of user identities", "Maximizing training data size", "Ignoring offensive content", "Using only English text"],
+        answer: 0
+      },
+      {
+        question: "When detecting bias in machine learning models, researchers must:",
+        options: ["Hide the bias to protect results", "Ensure transparency and fairness", "Only test on training data", "Ignore underrepresented groups"],
+        answer: 1
+      },
+      {
+        question: "Before starting a user study on NLP applications, what process ensures ethical oversight?",
+        options: ["Skipping approvals to save time", "Institutional Review Board (IRB) approval", "Letting developers decide", "Crowdsourcing feedback"],
+        answer: 1
+      },
+      {
+        question: "In digital AI research, what must be prioritized when handling sensitive datasets?",
+        options: ["Public release without checks", "Confidentiality and secure storage", "Sharing all raw data openly", "Ignoring privacy concerns"],
+        answer: 1
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+
+    quizData.forEach((q, index) => {
+      const qElem = document.createElement('div');
+      qElem.className = 'question';
+      qElem.innerHTML = `<h3>Q${index + 1}: ${q.question}</h3>`;
+      
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+
+      q.options.forEach((option, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = () => {
+          if (i === q.answer) {
+            btn.classList.add('correct');
+          } else {
+            btn.classList.add('wrong');
+          }
+        };
+        optionsDiv.appendChild(btn);
+      });
+
+      qElem.appendChild(optionsDiv);
+      quizContainer.appendChild(qElem);
+    });
+  </script>
+</body>
+</html>
